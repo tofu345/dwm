@@ -18,9 +18,17 @@ presses=0
 
 run() {
     case $presses in
-        1) playerctl play-pause;;
-        2) playerctl next;;
-        3) playerctl previous;;
+        1)
+            playerctl play-pause;;
+
+        2)
+            playerctl next
+            if [[ $(playerctl metadata -f '{{ status }}') == "Paused" ]]; then
+                playerctl play
+            fi;;
+
+        3)
+            playerctl previous;;
     esac
     exit
 }
@@ -36,5 +44,5 @@ handler() {
     run
 }
 
-# run in sub process
+# run in sub process, and exit
 handler &

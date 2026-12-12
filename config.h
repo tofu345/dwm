@@ -39,7 +39,7 @@ static const char *colors[][3] = {
 };
 
 /* tagging */
-static const char *tags[] = { "", "", "3", "4", "5", "6", "7", "8", "9" };
+static const char *tags[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9" };
 
 static const unsigned int ulinepad	= 5;	/* horizontal padding between the underline and tag */
 static const unsigned int ulinestroke	= 1;	/* thickness / height of the underline */
@@ -53,6 +53,7 @@ static const Rule rules[] = {
      */
     /* class            instance    title       tags mask     iscentered    isfloating  monitor */
     { "Gcr-prompter",   NULL,       NULL,       0,            1,            1,          -1 },
+    { "Nemo",           NULL,       NULL,       0,            1,            1,          -1 },
 };
 
 /* layout(s) */
@@ -88,16 +89,18 @@ static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() 
 static const char *dmenucmd[]   = { "dmenu_run", "-m", dmenumon, "-fn", font, "-nb", col_blk, "-nf", col_fg, "-sb", col_blk, "-sf", col_sel, NULL };
 static const char *termcmd[]    = { "alacritty", NULL };
 static const char *rofi[]       = { "rofi", "-modi", "drun,run", "-show", "drun", NULL };
-static const char *browser[]    = { "librewolf-bin", NULL };
+static const char *browser[]    = { "librewolf", NULL };
 static const char *power_mode[] = { "dwm-power-mode", NULL };
 static const char *screenshot[] = { "dwm-screenshot", NULL };
 static const char *audio_play[] = { "dwm-audio-play", NULL };
+static const char *nemo[] = { "nemo", NULL };
 
 static const Key keys[] = {
     /* modifier           keycodes  function        argument */
     { MODKEY,           XK_Return,  spawn,          {.v = termcmd } },
     { MODKEY,                XK_r,  spawn,          {.v = dmenucmd } },
     { MODKEY,                XK_d,  spawn,          {.v = rofi } },
+    { MODKEY,                XK_e,  spawn,          {.v = nemo } },
     { MODKEY|ShiftMask,      XK_b,  spawn,          {.v = browser } },
     { 0,                 XK_Print,  spawn,          {.v = screenshot } },
     { MODKEY|ControlMask,    XK_p,  spawn,          {.v = power_mode} },
