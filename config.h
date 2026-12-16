@@ -5,7 +5,7 @@
 #include "movestack.c"
 
 /* appearance */
-static const unsigned int borderpx  = 1;        /* border pixel of windows */
+static const unsigned int borderpx  = 0;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
 static const unsigned int systraypinning = 0;   /* 0: sloppy systray follows selected monitor, >0: pin systray to monitor X */
 static const unsigned int systrayonleft  = 0;   /* 0: systray in the right corner, >0: systray on left of status text */
@@ -15,7 +15,7 @@ static const int showsystray        = 1;        /* 0 means no systray */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
 static const int horizpadbar        = 0;        /* horizontal padding for statusbar */
-static const int vertpadbar         = 10;       /* vertical padding for statusbar */
+static const int vertpadbar         = 12;       /* vertical padding for statusbar */
 static const int focusonwheel       = 0;        /* 0 allows the user to scroll window without changing focus */
 
 static const char font[]            = "CaskaydiaMono Nerd Font:style=Bold:size=9";
@@ -30,7 +30,7 @@ static const char col_blk[]         = "#000000";  // black
 static const char *colors[][3] = {
     /*                      fg         bg         border (cannot be empty) */
     [SchemeNorm]        = { col_fg,    col_blk,   "#101014" }, // Unselected windows
-    [SchemeSel]         = { col_sel,   col_blk,   "#353743" }, // Selected window
+    [SchemeSel]         = { col_sel,   col_blk,   "#4b4d5a" }, // Selected window
     [SchemeStatus]      = { col_fg,    col_blk,   col_blk   }, // Statusbar right
     [SchemeTagsSel]     = { col_sel,   col_blk,   col_blk   }, // Tagbar left selected
     [SchemeTagsNorm]    = { col_fg,    col_blk,   col_blk   }, // Tagbar left unselected
@@ -93,7 +93,7 @@ static const char *browser[]    = { "librewolf", NULL };
 static const char *power_mode[] = { "dwm-power-mode", NULL };
 static const char *screenshot[] = { "dwm-screenshot", NULL };
 static const char *audio_play[] = { "dwm-audio-play", NULL };
-static const char *nemo[] = { "nemo", NULL };
+static const char *nemo[]       = { "nemo", NULL };
 
 static const Key keys[] = {
     /* modifier           keycodes  function        argument */
