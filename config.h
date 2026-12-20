@@ -5,7 +5,7 @@
 #include "movestack.c"
 
 /* appearance */
-static const unsigned int borderpx  = 0;        /* border pixel of windows */
+static const unsigned int borderpx  = 1;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
 static const unsigned int systraypinning = 0;   /* 0: sloppy systray follows selected monitor, >0: pin systray to monitor X */
 static const unsigned int systrayonleft  = 0;   /* 0: systray in the right corner, >0: systray on left of status text */
@@ -30,7 +30,7 @@ static const char col_blk[]         = "#000000";  // black
 static const char *colors[][3] = {
     /*                      fg         bg         border (cannot be empty) */
     [SchemeNorm]        = { col_fg,    col_blk,   "#101014" }, // Unselected windows
-    [SchemeSel]         = { col_sel,   col_blk,   "#4b4d5a" }, // Selected window
+    [SchemeSel]         = { col_sel,   col_blk,   "#353743" }, // Selected window
     [SchemeStatus]      = { col_fg,    col_blk,   col_blk   }, // Statusbar right
     [SchemeTagsSel]     = { col_sel,   col_blk,   col_blk   }, // Tagbar left selected
     [SchemeTagsNorm]    = { col_fg,    col_blk,   col_blk   }, // Tagbar left unselected
@@ -85,7 +85,7 @@ static const Layout layouts[] = {
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 /* commands */
-static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
+static char        dmenumon[2]  = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[]   = { "dmenu_run", "-m", dmenumon, "-fn", font, "-nb", col_blk, "-nf", col_fg, "-sb", col_blk, "-sf", col_sel, NULL };
 static const char *termcmd[]    = { "alacritty", NULL };
 static const char *rofi[]       = { "rofi", "-modi", "drun,run", "-show", "drun", NULL };

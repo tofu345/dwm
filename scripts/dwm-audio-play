@@ -20,15 +20,12 @@ run() {
     case $presses in
         1)
             playerctl play-pause;;
-
         2)
             playerctl next
-            if [[ $(playerctl metadata -f '{{ status }}') == "Paused" ]]; then
-                playerctl play
-            fi;;
-
+            [[ $(playerctl metadata -f '{{ status }}') == "Paused" ]] && playerctl play;;
         3)
-            playerctl previous;;
+            playerctl previous
+            [[ $(playerctl metadata -f '{{ status }}') == "Paused" ]] && playerctl play;;
     esac
     exit
 }

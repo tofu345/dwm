@@ -4,25 +4,25 @@
 
 void exitdwm ()
 {
-#if			    \
-   defined S_RESTART_DWM || \
-   defined S_EXIT_DWM	 || \
-   defined S_REBOOT	 || \
-   defined S_SHUTDOWN	 || \
+#if \
+   defined S_RESTART  || \
+   defined S_EXIT     || \
+   defined S_REBOOT   || \
+   defined S_SHUTDOWN || \
    defined S_HIBERNATE
 #error (conflicting macro names)
 #endif
 
-#define S_RESTART_DWM "Restart Dwm "
-#define S_EXIT_DWM "Exit Dwm "
-#define S_SHUTDOWN "Shutdown "
-#define S_REBOOT "Reboot "
+#define S_RESTART   "Restart Dwm "
+#define S_EXIT      "Exit Dwm "
+#define S_SHUTDOWN  "Shutdown "
+#define S_REBOOT    "Reboot "
 #define S_HIBERNATE "Hibernate "
 
     FILE * exit_menu =
         popen("echo \""
-              "\uf01e " S_RESTART_DWM "\n"
-              "\uf2f5 " S_EXIT_DWM "\n"
+              "\uf01e " S_RESTART "\n"
+              "\uf2f5 " S_EXIT "\n"
               "\uf011 " S_SHUTDOWN "\n"
               "\uf021 " S_REBOOT "\n"
               "\ue7fc " S_HIBERNATE "\" | rofi -dmenu -i -p '' | sed 's/^..//'", "r");
@@ -38,9 +38,9 @@ void exitdwm ()
 #pragma GCC diagnostic ignored "-Wunused-result"
 
     /* unused-result warning in here get ignored during compilation */
-    if (strcmp (exit_action, S_RESTART_DWM) == 0)
+    if (strcmp(exit_action, S_RESTART) == 0)
         quit(&(const Arg){1});
-    else if (strcmp (exit_action, S_EXIT_DWM) == 0)
+    else if (strcmp(exit_action, S_EXIT) == 0)
         quit(&(const Arg){0});
     else if (strcmp(exit_action, S_SHUTDOWN) == 0)
         system("loginctl poweroff");
@@ -54,8 +54,8 @@ void exitdwm ()
 close:
     pclose(exit_menu);
 
-#undef S_RESTART_DWM
-#undef S_EXIT_DWM
+#undef S_RESTART
+#undef S_EXIT
 #undef S_SHUTDOWN
 #undef S_REBOOT
 #undef S_HIBERNATE
