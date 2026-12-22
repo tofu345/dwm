@@ -39,7 +39,9 @@ static const char *colors[][3] = {
 };
 
 /* tagging */
-static const char *tags[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+static const char *tags[]    = { "", "", "󰈙", "󰎇", "5", "6", "7", "8", "9" };
+static const char *tagsalt[] = { "1", "2", "3", "4", "5", "6", "7", "8", "9" };
+static const int momentaryalttags = 0; /* 1 means alttags will show only when key is held down */
 
 static const unsigned int ulinepad	= 5;	/* horizontal padding between the underline and tag */
 static const unsigned int ulinestroke	= 1;	/* thickness / height of the underline */
@@ -146,7 +148,8 @@ static const Key keys[] = {
     { MODKEY,            XK_comma,  focusmon,       {.i = -1 } },
     { MODKEY,           XK_period,  focusmon,       {.i = +1 } },
     { MODKEY|ShiftMask,  XK_comma,  tagmon,         {.i = -1 } },
-    { MODKEY|ShiftMask,  XK_period, tagmon,         {.i = +1 } },
+    { MODKEY|ShiftMask, XK_period,  tagmon,         {.i = +1 } },
+    { MODKEY,                XK_n,  togglealttag,   {0} },
 
     { MODKEY,                XK_0,  view,           {.ui = ~0 } },
     // { MODKEY|ShiftMask,      XK_0,  tag,            {.ui = ~0 } },
