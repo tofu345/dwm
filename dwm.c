@@ -1143,9 +1143,9 @@ drawbar(Monitor *m)
         }
 	x = 0;
 	for (i = 0; i < LENGTH(tags); i++) {
- 		/* Do not draw vacant tags */
- 		if(!(occ & 1 << i || m->tagset[m->seltags] & 1 << i))
- 			continue;
+		/* Do not draw vacant tags */
+		if(!(occ & 1 << i || m->tagset[m->seltags] & 1 << i))
+			continue;
 		w = TEXTW(tags[i]);
 		wdelta = selmon->alttag ? abs(TEXTW(tags[i]) - TEXTW(tagsalt[i])) / 2 : 0;
 		drw_setscheme(drw, scheme[m->tagset[m->seltags] & 1 << i ? SchemeTagsSel : SchemeTagsNorm]);
